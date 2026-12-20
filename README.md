@@ -4,7 +4,9 @@
 **NPM:** 1052600001  
 **Mata kuliah:** Implementasi AI – Pertemuan 11
 
-> **Status draf:** isi kajian sudah disusun untuk dipelajari dan disesuaikan dengan pemahaman penulis. Bagian 8 belum memuat hasil eksekusi dan screenshot percobaan mahasiswa. Lengkapi bagian tersebut sebelum pengumpulan.
+**Repositori tugas:** [AdhityaHadiSaputra/review-m11-adhityahadisaputra](https://github.com/AdhityaHadiSaputra/review-m11-adhityahadisaputra)
+
+> **Cakupan uji coba:** percobaan di Google Colab sudah didokumentasikan melalui screenshot error dan hasil setelah perbaikan. Bukti menunjukkan keberhasilan tahap pemuatan serta visualisasi gambar contoh; hasil prediksi dan akurasi CLIP belum ditampilkan pada bukti tersebut.
 
 ## 1. Permasalahan
 
@@ -59,7 +61,7 @@ Tabel 11 paper melaporkan akurasi *zero-shot* ImageNet sebagai berikut. Angka in
 | ViT-B/32 | 63,2% |
 | ViT-L/14-336px | 76,2% |
 
-Varian pada notebook adalah ViT-B/32, sehingga angka model lain tidak boleh dianggap sebagai hasil notebook tersebut. Untuk percobaan tugas, evaluasi awal yang direncanakan adalah memeriksa kesesuaian prediksi dengan isi gambar. Jika tersedia kumpulan gambar berlabel, akurasi dapat dihitung sebagai jumlah prediksi benar dibagi jumlah gambar uji. Pemeriksaan beberapa contoh saja belum cukup untuk menyimpulkan kualitas pada seluruh koleksi foto.
+Varian pada notebook adalah ViT-B/32, sehingga angka model lain tidak boleh dianggap sebagai hasil notebook tersebut. Pada percobaan tugas yang didokumentasikan di bagian 8, pemeriksaan baru mencakup pemuatan dan visualisasi gambar setelah perbaikan error. Belum tersedia keluaran prediksi atau perhitungan akurasi percobaan ini. Jika dilanjutkan dengan kumpulan gambar berlabel, akurasi dapat dihitung sebagai jumlah prediksi benar dibagi jumlah gambar uji. Pemeriksaan beberapa contoh saja belum cukup untuk menyimpulkan kualitas pada seluruh koleksi foto.
 
 ## 5. Kelebihan
 
@@ -74,7 +76,7 @@ Varian pada notebook adalah ViT-B/32, sehingga angka model lain tidak boleh dian
 - **Masih memiliki kesulitan pada tugas tertentu.** Klasifikasi yang sangat rinci dan penghitungan objek termasuk keterbatasan yang disebutkan pengembang. [4]
 - **Bahasa perlu diperhatikan.** Model card menyatakan model tidak secara khusus dilatih atau dievaluasi untuk bahasa selain Inggris. Percobaan awal sebaiknya memakai deskripsi Inggris, sementara laporan tetap berbahasa Indonesia. [4]
 - **Reproduksi pelatihan penuh terbatas.** Dataset prapelatihan tidak dirilis, walaupun kode dan bobot model tersedia. [4]
-- **Belum teruji pada koleksi foto sasaran.** Review ini belum menyediakan hasil percobaan pada foto pengguna. Kelayakan penerapan perlu dinilai melalui pengujian pada gambar yang mewakili kebutuhan tersebut.
+- **Belum teruji pada koleksi foto sasaran.** Bukti percobaan masih menggunakan gambar contoh. Kelayakan penerapan perlu dinilai melalui pengujian pada foto yang mewakili kebutuhan pengguna.
 
 ## 7. Insight
 
@@ -84,36 +86,56 @@ Skor keluaran pada satu gambar juga berbeda dari akurasi pada sekumpulan gambar.
 
 Review ini juga membedakan dua kegiatan: menggunakan model pralatih untuk melakukan prediksi dan mereproduksi keseluruhan penelitian. Percobaan notebook merupakan langkah belajar yang berguna, tetapi belum menjadi pengulangan semua pengujian pada paper.
 
+Percobaan pemuatan gambar memberi pelajaran tambahan: kode yang sudah berjalan perlu diperiksa juga kebenaran datanya. Setelah error diperbaiki, gambar contoh dapat ditampilkan, tetapi panel `motorcycle_right` masih berisi foto roket. Artinya, kesesuaian gambar dan deskripsi perlu diperiksa sebelum melanjutkan perhitungan kemiripan. Kesalahan penyiapan masukan dapat membuat penilaian hasil model menjadi keliru.
+
 ## 8. Uji Coba di Google Colab
 
 **Notebook acuan:** [Interacting_with_CLIP.ipynb](https://github.com/openai/CLIP/blob/main/notebooks/Interacting_with_CLIP.ipynb).  
-**Tautan untuk menjalankan:** [Buka notebook resmi di Google Colab](https://colab.research.google.com/github/openai/CLIP/blob/main/notebooks/Interacting_with_CLIP.ipynb).  
-**Model pada notebook:** ViT-B/32.
+**Notebook percobaan:** [Salinan notebook pada repositori tugas](https://github.com/AdhityaHadiSaputra/review-m11-adhityahadisaputra/blob/main/Interacting_with_CLIP.ipynb).  
+**Tautan Colab:** [Buka salinan notebook di Google Colab](https://colab.research.google.com/github/AdhityaHadiSaputra/review-m11-adhityahadisaputra/blob/main/Interacting_with_CLIP.ipynb).  
+**Runtime pada screenshot:** T4 (Python 3).  
+**Model dalam notebook acuan:** ViT-B/32.
 
-**Status aktual:** belum tersedia hasil eksekusi mahasiswa. Pada pemeriksaan akses awal dengan bantuan asisten tanggal 20 Desember 2026, notebook berhasil dibuka. Ketika tombol untuk menjalankan sel instalasi pertama ditekan, Colab menampilkan:
+### a. Percobaan awal dan error
 
-> Google sign-in required — You must be logged in with a Google Account to continue.
+Pada percobaan awal, sel penyiapan gambar mengalami `FileNotFoundError` ketika menjalankan `os.listdir(skimage.data_dir)`. Sel tersebut mencoba memperoleh daftar berkas gambar dari sebuah direktori, kemudian membaca gambarnya menggunakan `Image.open(...)`. Bagian akhir traceback tidak terlihat pada screenshot, sehingga nama direktori yang hilang dan rincian pesan akhirnya tidak dicantumkan.
 
-Pesan tersebut merupakan kebutuhan masuk akun sebelum eksekusi, bukan error model. Belum dilakukan instalasi, pemuatan model, atau prediksi dalam sesi tersebut. Keluaran bawaan yang sudah tersimpan di notebook acuan tidak digunakan sebagai hasil percobaan sendiri. Belum ada perbaikan kode yang dicoba.
+![Gambar 1. FileNotFoundError pada tahap pembacaan direktori gambar di Google Colab.](assets/colab_error.webp)
 
-### Langkah yang masih harus dilakukan
+**Gambar 1.** Bukti percobaan awal yang gagal pada pemuatan data gambar. Sumber: screenshot percobaan Adhitya Hadi Saputra.
 
-1. Masuk ke akun Google, buka notebook resmi, lalu simpan salinan untuk percobaan.
-2. Ikuti petunjuk notebook untuk memilih runtime GPU dan jalankan sel secara berurutan.
-3. Catat keluaran yang benar-benar muncul. Jika gagal, simpan pesan error lengkap dan catat tindakan yang benar-benar sudah dicoba.
-4. Ambil screenshot keluaran atau error dari percobaan tersebut, lalu unggah ke bagian ini pada README.
-5. Ganti status dan tabel isian di bawah dengan laporan percobaan yang sebenarnya.
+### b. Perbaikan yang dilakukan
 
-| Catatan percobaan mahasiswa | Isian setelah menjalankan |
+Cara pemuatan gambar diubah dengan memanggil fungsi yang disimpan dalam `data_functions`. Hasil berupa array kemudian dikonversi menjadi gambar PIL berformat RGB. Bagian kode yang terlihat pada screenshot setelah perbaikan adalah:
+
+```python
+img_array = data_functions[name]()
+image = Image.fromarray(img_array).convert("RGB")
+```
+
+Gambar selanjutnya ditampilkan, diteruskan ke `preprocess(image)`, dan disimpan bersama deskripsinya. Definisi lengkap pemetaan `data_functions` tidak tampak dalam screenshot. Dokumentasi scikit-image menyediakan fungsi untuk memuat gambar contoh melalui `skimage.data`; pendekatan pemuatan melalui fungsi dapat diperiksa pada sumber [6].
+
+### c. Hasil setelah perbaikan
+
+Setelah perubahan tersebut, sel berhasil menampilkan delapan panel: `page`, `chelsea`, `astronaut`, `rocket`, `motorcycle_right`, `camera`, `horse`, dan `coffee`. Screenshot hasil tidak lagi menampilkan traceback pada sel yang diperlihatkan. Hal ini mendukung kesimpulan bahwa tahap pemuatan dan visualisasi gambar contoh sudah berhasil dijalankan.
+
+![Gambar 2. Delapan panel gambar contoh tampil setelah cara pemuatan data diperbaiki.](assets/colab_setelah_perbaikan.webp)
+
+**Gambar 2.** Hasil pemuatan dan visualisasi setelah perbaikan. Panel `motorcycle_right` masih menampilkan roket, sehingga kesesuaian gambar dengan deskripsinya perlu diperiksa. Sumber: screenshot percobaan Adhitya Hadi Saputra.
+
+### d. Pengamatan dan batas hasil
+
+| Aspek | Hasil yang terdokumentasi |
 |---|---|
-| Tanggal dan runtime | [Isi setelah percobaan] |
-| Sel / tahap yang berhasil dijalankan | [Isi setelah percobaan] |
-| Gambar dan kandidat kategori yang digunakan | [Isi setelah percobaan] |
-| Hasil prediksi atau pesan error | [Isi sesuai keluaran asli] |
-| Upaya perbaikan yang dilakukan | [Isi tindakan nyata; jika tidak ada, tulis tidak ada] |
-| Pengamatan terhadap hasil | [Jelaskan hasil dan batas percobaan] |
+| Error awal | `FileNotFoundError` pada `os.listdir(skimage.data_dir)` |
+| Perbaikan yang terlihat | Pemanggilan `data_functions[name]()` dan konversi array ke gambar RGB |
+| Tahap yang berhasil | Pemuatan dan visualisasi delapan panel gambar contoh |
+| Ketidaksesuaian data | Panel `motorcycle_right` berisi roket walaupun deskripsinya menyebut sepeda motor |
+| Prediksi, skor kemiripan, dan akurasi | Belum ditampilkan pada kedua screenshot |
 
-**Screenshot:** belum tersedia. Tempelkan screenshot asli di sini sebelum membuat PDF akhir. Setelah bukti lengkap, hapus petunjuk pengisian dan catatan status draf agar bagian ini menjadi laporan percobaan yang rapi.
+Judul panel berasal dari `plt.title(...)` yang memasang nama dan deskripsi masukan. Judul tersebut bukan prediksi CLIP. Karena itu, ketidaksesuaian panel sepeda motor tidak dapat disebut sebagai kesalahan klasifikasi model.
+
+Kesimpulan percobaan ini adalah perbaikan cara pemuatan data telah memungkinkan contoh gambar ditampilkan. Pemetaan gambar–deskripsi, terutama pada `motorcycle_right`, masih perlu diperiksa. Perhitungan fitur, kemiripan gambar–teks, dan keluaran klasifikasi merupakan tahap lanjutan yang belum dibuktikan oleh screenshot ini.
 
 ## 9. Sumber
 
@@ -122,6 +144,7 @@ Pesan tersebut merupakan kebutuhan masuk akun sebelum eksekusi, bukan error mode
 3. OpenAI. *Interacting with CLIP*. [Notebook resmi](https://github.com/openai/CLIP/blob/main/notebooks/Interacting_with_CLIP.ipynb).
 4. OpenAI. *Model Card: CLIP*. [Dokumentasi kemampuan dan keterbatasan](https://github.com/openai/CLIP/blob/main/model-card.md).
 5. OpenAI. *clip/clip.py*. [Kode pemuatan model dan prapemrosesan](https://github.com/openai/CLIP/blob/main/clip/clip.py).
+6. scikit-image contributors. *skimage.data: Example images and datasets*. [Dokumentasi resmi pemuatan gambar contoh](https://scikit-image.org/docs/stable/api/skimage.data.html).
+7. Saputra, A. H. (2026). *Dokumentasi percobaan notebook CLIP di Google Colab*. Dua screenshot pribadi yang disertakan sebagai Gambar 1 dan Gambar 2 pada bagian 8.
 
-Sumber daring diperiksa pada 20 Desember 2026. Uraian skenario penerapan, rencana evaluasi, dan insight merupakan analisis dalam review ini; hasil percobaan mahasiswa masih perlu dilengkapi.
-"# review-m11-adhityahadisaputra" 
+Sumber daring diperiksa pada 20 Desember 2026. Uraian skenario penerapan dan insight merupakan analisis dalam review ini. Dokumentasi percobaan dibatasi pada tahap yang terlihat dalam screenshot; angka evaluasi paper tetap dibedakan dari hasil percobaan pribadi.
